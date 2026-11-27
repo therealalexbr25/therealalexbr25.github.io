@@ -63,6 +63,7 @@ img { max-width: 100%; height: auto; display: block; }
 .toggle-dot { width: 10px; height: 10px; border: 2px solid var(--ink-2); }
 .toggle[aria-pressed="true"] .toggle-dot { border-color: var(--label); background: var(--label); }
 .toggle-count { color: var(--ink-2); font-weight: 400; }
+body:not(.annotate) .toggle-count { display: none; }
 
 /* Annotation layer (the signature) ---------------------------------- */
 .box { position: relative; }

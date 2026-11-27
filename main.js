@@ -25,14 +25,17 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.25 });
 boxes.forEach((b) => io.observe(b));
 
-// Remember the reader's choice between visits.
-if (localStorage.getItem('labels') === 'off') setLabels(false);
+// Labels are off by default; remember the reader's choice between visits.
+if (localStorage.getItem('showLabels') === 'on') setLabels(true);
 toggle.addEventListener('click', () => setLabels(!body.classList.contains('annotate')));
 
 function setLabels(on) {
+  const text = on ? 'Hide AI labels' : 'Show AI labels';
   body.classList.toggle('annotate', on);
   toggle.setAttribute('aria-pressed', String(on));
-  localStorage.setItem('labels', on ? 'on' : 'off');
+  toggle.setAttribute('aria-label', text);
+  toggle.querySelector('.toggle-text').textContent = text;
+  localStorage.setItem('showLabels', on ? 'on' : 'off');
 }
 
 // Labelling-tool crosshair with a coordinate readout, for mouse users only.
